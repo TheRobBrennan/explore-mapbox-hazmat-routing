@@ -1,0 +1,18 @@
+FROM node:24-alpine
+WORKDIR /app
+
+# Install deps first (cached layer)
+COPY package*.json ./
+RUN npm install
+
+# Copy all config files that Next.js needs at startup
+COPY next.config.ts tsconfig.json postcss.config.js ./
+COPY public ./public
+COPY src ./src
+
+EXPOSE 3000
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+ENV NEXT_TELEMETRY_DISABLED=1
+
+CMD ["npm", "run", "dev"]

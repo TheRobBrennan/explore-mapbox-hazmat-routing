@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      # Only mount the directories that change during development.
+      # node_modules stays inside the image — no anonymous-volume tricks.
+      - ./src:/app/src
+      - ./public:/app/public
+    env_file:
+      - .env
+    environment:
+      - NEXT_PUBLIC_MAPBOX_TOKEN=${NEXT_PUBLIC_MAPBOX_TOKEN}
