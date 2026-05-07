@@ -1,0 +1,12 @@
+{
+    "pull_request": {
+        "title": "feat: add new feature",
+        "body": "Adding new feature to the project",
+        "number": 2,
+        "html_url": "https://github.com/TheRobBrennan/explore-mapbox-hazmat-routing/pull/2"
+    },
+    "repository": {
+        "full_name": "TheRobBrennan/explore-mapbox-hazmat-routing",
+        "html_url": "https://github.com/TheRobBrennan/explore-mapbox-hazmat-routing"
+    }
+}
