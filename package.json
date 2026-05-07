@@ -1,7 +1,11 @@
 {
   "name": "hazmat-routing-demo",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheRobBrennan/explore-mapbox-hazmat-routing"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,7 +13,9 @@
     "docker:dev": "docker compose -f docker-compose.dev.yml up",
     "docker:dev:build": "docker compose -f docker-compose.dev.yml up --build",
     "docker:start": "docker compose up --build",
-    "docker:down": "docker compose -f docker-compose.dev.yml down && docker compose down"
+    "docker:down": "docker compose -f docker-compose.dev.yml down && docker compose down",
+    "test": "time npm run test:workflows",
+    "test:workflows": "bash .github/test-workflows.sh"
   },
   "dependencies": {
     "mapbox-gl": "^3.23.1",
